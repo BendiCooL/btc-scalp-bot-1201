@@ -35,8 +35,8 @@ const STEP_USDC = 100_000_000n; // $100 sleeve step (the minimum buy)
 const SLEEVE_MAX_STEPS = 2; // sleeve $0-$200
 const MIN_SELL_VALUE_USDC = 100_000_000n; // a partial sell must be worth >= $100
 const LOOKBACK_BARS = 6; // 6-bar return drives the sleeve
-const BUY_THRESHOLD_BPS = 7n; // above +7 bps over 6 bars -> sleeve to $200
-const SELL_THRESHOLD_BPS = -7n; // below -7 bps over 6 bars -> sleeve to $0
+const BUY_THRESHOLD_BPS = 12n; // above +12 bps over 6 bars -> sleeve to $200
+const SELL_THRESHOLD_BPS = -12n; // below -12 bps over 6 bars -> sleeve to $0
 const PACE_BARS = 6; // at most one sleeve action per 6 bars
 const MAX_SLIPPAGE_BPS = 100;
 const SCORED_BARS_TOTAL = 1440; // dev window length; stop new orders 4 bars early
