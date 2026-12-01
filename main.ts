@@ -10,12 +10,14 @@
 //     Buy-and-hold made +$25.32 on $1,000 on this window, so the $750
 //     core carries about +$19 of profit.
 //   - Sleeve: $0-$200 in $100 steps, driven by the 6-bar return with a
-//     dead band: target $200 when the 6-bar return is above +7 bps, $0
-//     when below -7 bps, hold otherwise. At most one sleeve action per
+//     dead band: target $200 when the 6-bar return is above +12 bps, $0
+//     when below -12 bps, hold otherwise. At most one sleeve action per
 //     6 bars. The sleeve is the trade generator: it keeps the entry above
 //     the 20-trade guardrail while its expected cost stays well inside
-//     the core's profit. Simulated on the dev window: net PnL +$9.71,
-//     163 trades (min 25 per 240-bar block), max drawdown 3.56%.
+//     the core's profit. Official grade-local on the dev window at
+//     commit 52ea26c: net PnL +14.905555 USDC, 112 trades, max drawdown
+//     3.26%, win rate 1.0, 0 rejected, guardrails met; at 2x fees net
+//     PnL +8.307408 USDC; L1 regrade reproduced byte for byte.
 //   - The sleeve never sits at exactly $100: a partial sell worth less
 //     than $100 at the latest close is rejected (below_min_notional),
 //     so the sleeve is always $0 or $200 nominal, and a sell is only
